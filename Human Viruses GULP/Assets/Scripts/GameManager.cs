@@ -144,6 +144,7 @@ public class GameManager : MonoBehaviour
                 weirdo.angularSpeed = 120f;
                 weirdo.acceleration = 10f;
                 weirdo.GetComponent<MoveToMouse>().speedBoosted = false;
+                weirdo.GetComponent<MoveToMouse>().weirdoAnimator.SetBool("IsRunning", false);
             }
         }
     }

@@ -43,15 +43,31 @@ public class MoveToMouse : MonoBehaviour
             }
         }
 
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance && agent.velocity.sqrMagnitude == 0f && !speedBoosted)
-        {
-            weirdoAnimator.SetBool("IsWalking", false);
+        if (speedBoosted)
+        {   
+            if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance && agent.velocity.sqrMagnitude == 0f && speedBoosted)
+            {
+                weirdoAnimator.SetBool("IsRunning", false);
+            }
+
+            else
+            {
+                weirdoAnimator.SetBool("IsRunning", true);
+            }
         }
 
-        else if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance && agent.velocity.sqrMagnitude == 0f && speedBoosted)
+        else if (!speedBoosted)
         {
-            weirdoAnimator.SetBool("IsRunning", false);
-        }
+            if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance && agent.velocity.sqrMagnitude == 0f && !speedBoosted)
+            {
+                weirdoAnimator.SetBool("IsWalking", false);
+            }
+
+            else
+            {
+                weirdoAnimator.SetBool("IsWalking", true);
+            }
+        }    
     }
 
     private void OnMouseOver()
@@ -80,7 +96,6 @@ public class MoveToMouse : MonoBehaviour
             SpeedPower SP = collision.GetComponent<SpeedPower>();
             SP.parentPowerSpot.activePowers.Remove(collision.gameObject);
             GameManager.Instance.SpeedOn();
-            weirdoAnimator.SetBool("IsWalking", false);
             collision.gameObject.SetActive(false);
         }
 
