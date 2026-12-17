@@ -87,7 +87,7 @@ public class GameManager : MonoBehaviour
     {
         if (activePowerUps.Count <= 4)
         {
-            powerSpotSpawnTimer = Random.Range(5, 10);
+            powerSpotSpawnTimer = Random.Range(10, 20);
 
             for (int i = 0; i < 1; i++)
             {
@@ -127,6 +127,8 @@ public class GameManager : MonoBehaviour
             weirdo.speed = 20f;
             weirdo.angularSpeed = 240f;
             weirdo.acceleration = 20f;
+            weirdo.GetComponent<MoveToMouse>().speedBoosted = true;
+            weirdo.GetComponent<MoveToMouse>().weirdoAnimator.SetBool("IsWalking", false);
         }
     }
 
@@ -140,7 +142,8 @@ public class GameManager : MonoBehaviour
             {
                 weirdo.speed = 10f;
                 weirdo.angularSpeed = 120f;
-            weirdo.acceleration = 10f;
+                weirdo.acceleration = 10f;
+                weirdo.GetComponent<MoveToMouse>().speedBoosted = false;
             }
         }
     }
@@ -153,6 +156,7 @@ public class GameManager : MonoBehaviour
         foreach (MachineTimer objective in objectiveTimerSpeed)
         {
             objective.speed = 0f;
+            objective.gameObject.GetComponent<SpriteRenderer>().color = Color.lightBlue;
         }
 
         StopCoroutine(RandomNegativeEvent());
@@ -168,6 +172,7 @@ public class GameManager : MonoBehaviour
             for (int i = 0; i < objectiveTimerSpeed.Count(); i++)
             {
                 objectiveTimerSpeed[i].speed = originalObjectiveSpeeds[i];
+                objectiveTimerSpeed[i].gameObject.GetComponent<SpriteRenderer>().color = Color.white;
             }
 
             StartCoroutine(RandomNegativeEvent());

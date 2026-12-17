@@ -345,7 +345,7 @@ GameObject:
   - component: {fileID: 27333703}
   m_Layer: 0
   m_Name: Objective Left Hand
-  m_TagString: Untagged
+  m_TagString: Objective
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1820,7 +1820,7 @@ GameObject:
   - component: {fileID: 287380443}
   m_Layer: 0
   m_Name: Objective Tummy
-  m_TagString: Untagged
+  m_TagString: Objective
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5270,7 +5270,7 @@ GameObject:
   - component: {fileID: 1043013985}
   m_Layer: 0
   m_Name: Objective Right Leg
-  m_TagString: Untagged
+  m_TagString: Objective
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8268,7 +8268,7 @@ GameObject:
   - component: {fileID: 1586797101}
   m_Layer: 0
   m_Name: Objective Left Leg
-  m_TagString: Untagged
+  m_TagString: Objective
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8533,6 +8533,7 @@ GameObject:
   - component: {fileID: 1600931830}
   - component: {fileID: 1600931829}
   - component: {fileID: 1600931828}
+  - component: {fileID: 1600931834}
   m_Layer: 0
   m_Name: Player (2)
   m_TagString: Player
@@ -8574,6 +8575,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dcc4f672cd8dd84a90ab8f0b28a53e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveToMouse
+  weirdoAnimator: {fileID: 1600931834}
+  speedBoosted: 0
 --- !u!61 &1600931830
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8612,7 +8615,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.45, y: 2.24}
+    oldSize: {x: 2.15, y: 2.2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -8696,7 +8699,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8838733784046698314, guid: bb15b00ca90decf4d8b1ab64d4b609ec, type: 3}
+  m_Sprite: {fileID: 523844683030640136, guid: 09914b9e31d5762498ff5d3fc0b10bf2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -8721,6 +8724,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1600931834
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600931827}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2ce884fb77ccea14f9a5960dd20457b8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1614432454
 GameObject:
   m_ObjectHideFlags: 0
@@ -9035,6 +9060,7 @@ GameObject:
   - component: {fileID: 1726121009}
   - component: {fileID: 1726121010}
   - component: {fileID: 1726121011}
+  - component: {fileID: 1726121013}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -9091,7 +9117,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8838733784046698314, guid: bb15b00ca90decf4d8b1ab64d4b609ec, type: 3}
+  m_Sprite: {fileID: 523844683030640136, guid: 09914b9e31d5762498ff5d3fc0b10bf2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9154,7 +9180,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.45, y: 2.24}
+    oldSize: {x: 2.15, y: 2.2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -9174,6 +9200,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dcc4f672cd8dd84a90ab8f0b28a53e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveToMouse
+  weirdoAnimator: {fileID: 1726121013}
+  speedBoosted: 0
 --- !u!195 &1726121011
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -9223,6 +9251,28 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!95 &1726121013
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1726121004}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2ce884fb77ccea14f9a5960dd20457b8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1748390454
 GameObject:
   m_ObjectHideFlags: 0
@@ -10171,6 +10221,7 @@ GameObject:
   - component: {fileID: 1882049476}
   - component: {fileID: 1882049481}
   - component: {fileID: 1882049482}
+  - component: {fileID: 1882049483}
   m_Layer: 0
   m_Name: Player (1)
   m_TagString: Player
@@ -10216,7 +10267,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.45, y: 2.24}
+    oldSize: {x: 2.15, y: 2.2}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -10300,7 +10351,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8838733784046698314, guid: bb15b00ca90decf4d8b1ab64d4b609ec, type: 3}
+  m_Sprite: {fileID: 523844683030640136, guid: 09914b9e31d5762498ff5d3fc0b10bf2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -10337,6 +10388,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dcc4f672cd8dd84a90ab8f0b28a53e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveToMouse
+  weirdoAnimator: {fileID: 1882049483}
+  speedBoosted: 0
 --- !u!195 &1882049482
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -10359,6 +10412,28 @@ NavMeshAgent:
   m_BaseOffset: 0.5
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!95 &1882049483
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882049475}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2ce884fb77ccea14f9a5960dd20457b8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1892826985
 GameObject:
   m_ObjectHideFlags: 0
@@ -11095,7 +11170,7 @@ GameObject:
   - component: {fileID: 1974591624}
   m_Layer: 0
   m_Name: Objective Brain
-  m_TagString: Untagged
+  m_TagString: Objective
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
