@@ -52,4 +52,23 @@ public class MoveToMouse : MonoBehaviour
         }
 
     }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.tag == "Speed")
+        {
+            SpeedPower SP = collision.GetComponent<SpeedPower>();
+            SP.parentPowerSpot.activePowers.Remove(collision.gameObject);
+            GameManager.Instance.SpeedOn();
+            collision.gameObject.SetActive(false);
+        }
+
+        if (collision.tag == "Freeze")
+        {
+            FreezePower FP = collision.GetComponent<FreezePower>();
+            FP.parentPowerSpot.activePowers.Remove(collision.gameObject);
+            GameManager.Instance.FreezeOn();
+            collision.gameObject.SetActive(false);
+        }
+    }
 }

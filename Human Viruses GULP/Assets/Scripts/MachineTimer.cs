@@ -7,6 +7,7 @@ public class MachineTimer : MonoBehaviour
     public float currentTimer = 0f;
     public float maxTimer = 10f;
     public float speed = 1f;
+    public float playerBoost = 1f;
 
     public Slider timerSlider;
     public GameObject gameOverScreen;
@@ -26,7 +27,7 @@ public class MachineTimer : MonoBehaviour
 
         if (playerCount > 0)
         {
-            currentTimer += speed * playerCount * Time.deltaTime;
+            currentTimer += playerBoost * playerCount * Time.deltaTime;
         }
         else
         {
